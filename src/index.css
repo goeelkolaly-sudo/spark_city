@@ -104,6 +104,19 @@ body {
   padding-top: 14px;
 }
 
+/* FIX LOGOUT BUTTON WHITE BACKGROUND */
+.sidebar .logout,
+button.logout {
+  background: transparent !important;
+  color: #c6e0e8 !important;
+}
+
+.sidebar .logout:hover,
+button.logout:hover {
+  background: #1d6b85 !important;
+  color: #ffffff !important;
+}
+
 /* TOPBAR */
 .topbar {
   width: 100%;
@@ -170,6 +183,91 @@ body {
 .admin-info i {
   color: #80cbd7;
   font-size: 39px;
+}
+
+/* LIVE LIFE & ANIMATIONS */
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(53, 201, 174, 0.7);
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.85;
+    box-shadow: 0 0 0 8px rgba(53, 201, 174, 0);
+  }
+}
+
+.live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #35c9ae;
+  display: inline-block;
+  animation: pulseGlow 2s infinite;
+}
+
+.stat-card,
+.panel,
+.mod-card,
+.traffic-card {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover,
+.mod-card:hover,
+.traffic-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(100, 220, 255, 0.75);
+  box-shadow: 0 8px 24px rgba(0, 180, 220, 0.18);
+}
+
+.bar {
+  transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ================= COMPACT & CLEAN INNER PAGES ================= */
+.page-title,
+.dashboard-title,
+.module-title {
+  display: none !important;
+}
+
+.main-content {
+  padding: 12px 24px 18px !important;
+  gap: 16px !important;
+}
+
+.module-grid,
+.emergency-bottom,
+.middle-section,
+.bottom-section {
+  gap: 16px !important;
+}
+
+.mod-card,
+.stat-card {
+  padding: 14px 18px !important;
+  gap: 16px !important;
+}
+
+.mod-icon {
+  width: 62px !important;
+  height: 62px !important;
+}
+
+.mod-icon i {
+  font-size: 28px !important;
+}
+
+.mod-info h3 {
+  font-size: 18px !important;
+  margin-bottom: 5px !important;
+}
+
+.mod-info p {
+  font-size: 21px !important;
 }
 
 /* MOBILE & TABLET RESPONSIVE */

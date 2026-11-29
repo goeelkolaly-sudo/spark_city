@@ -1,27 +1,54 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
 import "../styles/dashboard.css";
 
 export default function Dashboard() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [gateOpen, setGateOpen] = useState(false);
+  const navigate = useNavigate();
 
-  const alerts = [
+  const [alerts, setAlerts] = useState([
     { id: 1, text: "Traffic Heavy", type: "warning" },
     { id: 2, text: "Smoke Detected", type: "danger" },
+  ]);
+
+  const bars = [
+    { h: 25, muted: false }, { h: 18, muted: false }, { h: 22, muted: false },
+    { h: 35, muted: false }, { h: 38, muted: false }, { h: 45, muted: false },
+    { h: 48, muted: false }, { h: 55, muted: false }, { h: 80, muted: false },
+    { h: 100, muted: false }, { h: 88, muted: false }, { h: 65, muted: true },
+    { h: 75, muted: true }, { h: 35, muted: true }, { h: 25, muted: true },
+    { h: 22, muted: true }, { h: 18, muted: true }, { h: 15, muted: true },
   ];
+
+  const handleSendAlert = () => {
+    setAlerts([
+      {
+        id: Date.now(),
+        text: "Emergency Broadcast Sent",
+        type: "danger",
+      },
+      ...alerts,
+    ]);
+  };
+
+  const handleToggleGate = () => {
+    const nextState = !gateOpen;
+    setGateOpen(nextState);
+    setAlerts([
+      {
+        id: Date.now(),
+        text: nextState ? "Main City Gate Opened" : "Main City Gate Closed",
+        type: "warning",
+      },
+      ...alerts,
+    ]);
+  };
 
   const filteredAlerts = alerts.filter((a) =>
     a.text.toLowerCase().includes(searchQuery.trim().toLowerCase())
   );
-
-  const bars = [
-    { h: "25%", muted: false }, { h: "18%", muted: false }, { h: "22%", muted: false },
-    { h: "35%", muted: false }, { h: "38%", muted: false }, { h: "45%", muted: false },
-    { h: "48%", muted: false }, { h: "55%", muted: false }, { h: "80%", muted: false },
-    { h: "100%", muted: false }, { h: "88%", muted: false }, { h: "65%", muted: true },
-    { h: "75%", muted: true }, { h: "35%", muted: true }, { h: "25%", muted: true },
-    { h: "22%", muted: true }, { h: "18%", muted: true }, { h: "15%", muted: true },
-  ];
 
   return (
     <Layout
@@ -31,8 +58,9 @@ export default function Dashboard() {
     >
       <h1 className="dashboard-title">Dashboard</h1>
 
+      {/* STATISTICS */}
       <section className="statistics">
-        <article className="stat-card">
+        <article className="stat-card" onClick={() => navigate("/traffic")} style={{ cursor: "pointer" }}>
           <div className="stat-icon">
             <i className="fa-solid fa-car"></i>
           </div>
@@ -42,7 +70,7 @@ export default function Dashboard() {
           </div>
         </article>
 
-        <article className="stat-card">
+        <article className="stat-card" onClick={() => navigate("/air-quality")} style={{ cursor: "pointer" }}>
           <div className="stat-icon">
             <i className="fa-solid fa-wind"></i>
           </div>
@@ -52,7 +80,7 @@ export default function Dashboard() {
           </div>
         </article>
 
-        <article className="stat-card">
+        <article className="stat-card" onClick={() => navigate("/waste")} style={{ cursor: "pointer" }}>
           <div className="stat-icon">
             <i className="fa-solid fa-recycle"></i>
           </div>
@@ -63,6 +91,7 @@ export default function Dashboard() {
         </article>
       </section>
 
+      {/* MIDDLE SECTION */}
       <section className="middle-section">
         <article className="city-status panel">
           <div className="section-title">
@@ -78,11 +107,20 @@ export default function Dashboard() {
           <div className="section-title">
             <i className="fa-solid fa-bell"></i>
             <h2>Recent Alerts</h2>
-            <i className="fa-solid fa-chevron-right arrow"></i>
+            <i
+              className="fa-solid fa-chevron-right arrow"
+              style={{ cursor: "pointer" }}
+              onClick={() => navigate("/emergency")}
+            ></i>
           </div>
-          <div className="alert-list">
+          <div className="alert-list" style={{ overflowY: "auto", maxHeight: "calc(100% - 38px)" }}>
             {filteredAlerts.map((alert) => (
-              <div className="alert-item" key={alert.id}>
+              <div
+                className="alert-item"
+                key={alert.id}
+                onClick={() => navigate("/emergency")}
+                style={{ cursor: "pointer" }}
+              >
                 <i className={`fa-solid fa-triangle-exclamation ${alert.type}`}></i>
                 <span>{alert.text}</span>
                 <i className="fa-solid fa-chevron-right"></i>
@@ -92,6 +130,7 @@ export default function Dashboard() {
         </article>
       </section>
 
+      {/* BOTTOM SECTION */}
       <section className="bottom-section">
         <article className="quick-actions panel">
           <div className="section-title">
@@ -100,19 +139,28 @@ export default function Dashboard() {
             <i className="fa-solid fa-chevron-right arrow"></i>
           </div>
           <div className="actions-container">
-            <button className="action-card" onClick={() => alert("Manage Parking selected")}>
+            <button className="action-card" onClick={() => navigate("/parking")}>
               <span className="action-icon"><i className="fa-solid fa-car"></i></span>
               <span>Manage<br />Parking</span>
             </button>
-            <button className="action-card" onClick={() => alert("Open Gate selected")}>
-              <span className="action-icon"><i className="fa-solid fa-house"></i></span>
-              <span>Open<br />Gate</span>
+
+            <button
+              className="action-card"
+              onClick={handleToggleGate}
+              style={{ borderColor: gateOpen ? "#35c9ae" : undefined }}
+            >
+              <span className="action-icon">
+                <i className={`fa-solid ${gateOpen ? "fa-door-open" : "fa-house"}`}></i>
+              </span>
+              <span>{gateOpen ? "Gate" : "Open"}<br />{gateOpen ? "Opened ✓" : "Gate"}</span>
             </button>
-            <button className="action-card" onClick={() => alert("Send Alert selected")}>
+
+            <button className="action-card" onClick={handleSendAlert}>
               <span className="action-icon red-icon"><i className="fa-solid fa-bell"></i></span>
               <span>Send<br />Alert</span>
             </button>
-            <button className="action-card" onClick={() => alert("Irrigation selected")}>
+
+            <button className="action-card" onClick={() => navigate("/irrigation")}>
               <span className="action-icon green-icon"><i className="fa-solid fa-seedling"></i></span>
               <span>Irrigation</span>
             </button>
@@ -129,7 +177,7 @@ export default function Dashboard() {
               <div
                 key={idx}
                 className={`bar ${bar.muted ? "muted" : ""}`}
-                style={{ height: bar.h }}
+                style={{ height: `${bar.h}%` }}
               ></div>
             ))}
           </div>
